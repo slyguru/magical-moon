@@ -1,0 +1,101 @@
+---
+title: "How Microsoft's Global Device Identifier (GDID) Unmasked a Scattered Spider Hacker"
+author: Brian Wafula
+pubDatetime: 2026-08-02T19:06:26.000Z
+slug: 
+featured: false
+tags:
+  - Windows-Telemetery
+  - Privacy
+  - Breadcrumbs
+  - VPN
+description: "A federal case against an alleged Scattered Spider member reveals how Windows' hardcoded Global Device Identifier (GDID) telemetry defeated VPNs and proxies—sparking a fierce privacy debate."
+hideEditPost: false
+---
+import { Image } from 'astro:assets';
+import peter_stokes from '../../assets/peter_stokes.png';
+
+
+![Cybersecurity Threat](https://scontent.fnuu1-1.fna.fbcdn.net/v/t39.99422-6/737645506_1040298995050906_1639754339445039024_n.png?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s960x960&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=kg4EAc48yxUQ7kNvwHbfhLC&_nc_oc=Adpit7JnVjHjRaIHZE9TGYzFY32T3NyAk556JAIr7J1IRIUKDMb32HQjoHHbpe_9SMc&_nc_zt=14&_nc_ht=scontent.fnuu1-1.fna&_nc_gid=W7zAsYgfdc6AJn270S-sWw&_nc_ss=7b389&oh=00_AQUu-tz-szCej58OBO_yY5jOqR5j2LCMERFw0U37rjEHCg&oe=6B13511A)
+*Photo: FBI (Placeholder cover image)*
+
+The digital privacy and cybersecurity landscapes experienced a shockwave recently following a federal case filing that brought a little-known Microsoft telemetry feature into the spotlight. Known as the **Global Device Identifier (GDID)**, this embedded Windows tracking code became the undeniable linchpin in identifying and tracking an alleged member of the notorious Scattered Spider hacking syndicate.
+
+What was initially just another high-stakes ransomware investigation has quickly morphed into a fierce debate over built-in corporate surveillance, as the public learns just how much metadata modern operating systems quietly log behind the scenes.
+
+## Table of contents
+
+- [The Rise of Scattered Spider](#the-rise-of-scattered-spider)
+- [The $8 Million Jewelry Heist](#the-8-million-jewelry-heist)
+- [The Forensic Breakthrough: Enter GDID](#the-forensic-breakthrough-enter-gdid)
+- [Connecting the Digital Dots](#connecting-the-digital-dots)
+- [The Privacy Fallout: Security vs. Surveillance](#the-privacy-fallout-security-vs-surveillance)
+- [The Takeaway](#the-takeaway)
+
+## The Rise of Scattered Spider
+
+To understand the significance of the GDID revelation, one must look at the threat actors involved. Scattered Spider—also tracked by security researchers as **Octo Tempest** or **UNC3944**—is a hyper-aggressive cybercriminal syndicate that has terrorized corporate networks since 2023. Believed to be responsible for over 100 network intrusions and more than $100 million in extorted ransom payments, the group is perhaps best known for orchestrating the paralyzing 2023 cyberattack on MGM Resorts.
+
+Unlike traditional hacking groups that rely on zero-day software vulnerabilities, Scattered Spider specializes in social engineering. They are known for ruthlessly targeting the weakest link in corporate security: human employees.
+
+## The $8 Million Jewelry Heist
+
+In late June 2026, federal prosecutors in the Northern District of Illinois unsealed a complaint against Peter Stokes, a 19-year-old American-Estonian dual citizen operating under the monikers "Bouquet," "Spencer," and "Jordan". The charges—conspiracy, computer intrusion, and fraud—stemmed from a May 2025 attack on an unnamed US luxury jewelry retailer.
+
+The breach followed the classic Scattered Spider playbook:
+
+1. **The Infiltration (May 12, 2025):** The attackers called the retailer's IT help desk from Google Voice numbers. By impersonating legitimate employees, they convinced the help desk to reset multi-factor authentication (MFA) credentials, granting them direct access to the corporate network.
+2. **The Extortion (May 15, 2025):** After moving laterally through the network and stealing roughly 100GB of sensitive data (including payment card information), the group emailed a ransom note. The extortion negotiations ultimately culminated in an $8 million cryptocurrency demand.
+
+While the jeweler's security team managed to evict the intruders and refused to pay the ransom, the incident still cost the company roughly $2 million in mitigation and disruption.
+
+## The Forensic Breakthrough: Enter GDID
+
+Like any sophisticated threat actor, Stokes employed strong operational security. He heavily relied on the Tzulo VPN and proxy service to mask his location and IP address, utilizing the secure tunneling service `ngrok` to maintain persistent, encrypted access to the compromised network.
+
+For years, bouncing traffic through foreign VPN proxies has been the standard for dodging law enforcement. But traditional network masking techniques proved completely useless against Microsoft's internal telemetry.
+
+According to the federal complaint, the FBI obtained a court order compelling Microsoft to provide telemetry records. Microsoft delivered data tied to a Global Device Identifier (GDID)—a persistent, device-level tracking code designed to uniquely identify a Windows installation across various Microsoft services.
+
+The forensic breakthrough hinged on one specific identifier:
+
+```text
+g:6755467234350028
+```
+
+Microsoft's logs revealed that this exact GDID, routing its traffic through a Tzulo VPN proxy, accessed the [ngrok.com/signup](https://ngrok.com/signup) page on May 12, 2025, at precisely 19:21 UTC. Just three hours later, the exact same GDID—running through the same proxy—accessed the targeted jewelry retailer's internal environment.
+
+Because the GDID is hardcoded to the Windows installation rather than the network IP, the identifier remained completely static even as the hacker hopped between residential IPs and proxies across different countries.
+
+## Connecting the Digital Dots
+
+With the GDID acting as an inescapable digital anchor, federal investigators simply correlated the device's IP geolocations against external accounts. The same Windows machine was simultaneously logged into personal Apple, Snapchat, Facebook, and Ubisoft gaming accounts belonging to Peter Stokes.
+
+Stokes had also made several digital hygiene mistakes:
+
+- **Geolocation Leaks:** He posted photos to Snapchat holding a Waldorf Astoria water bottle during the same week his GDID geolocated to Thailand.
+- **Public Bragging:** In another instance, he posted a photo wearing diamond chains with the caption *"HACK THE PLANET"*.
+
+> [!NOTE] Source Attribution:
+> <Image src={peter_stokes} alt="Indicted Peter Stokes" />
+> Original case reporting and visual evidence courtesy of *zetter-zeroday.com*.
+
+The inescapable telemetry trail led to Stokes' arrest in Finland in April 2026, where he was intercepted at an airport carrying two 2TB hard drives before trying to board a flight to Japan. He was subsequently extradited to the US to face trial.
+
+## The Privacy Fallout: Security vs. Surveillance
+
+While law enforcement agencies are celebrating the arrest, the public disclosure of the GDID has sparked intense backlash from privacy researchers and cybersecurity experts.
+
+The complaint proved that Microsoft has the capability to log specific timestamps, web domains, third-party service access, and public IP addresses, binding all of this internet activity to a single hardware identifier—completely bypassing the protections of a VPN or the lack of browser cookies.
+
+### Structural Privacy Concerns with GDID:
+
+- **No Explicit Consent:** Unlike Apple's App Tracking Transparency framework, which forces apps to ask for permission before tracking device identifiers, Windows quietly provisions the GDID in the background.
+- **Extreme Persistence:** A GDID survives all standard Windows updates.
+- **Account Relinking:** Even if a user executes the "nuclear option" of entirely wiping and reinstalling their operating system—which generates a fresh GDID—the moment they sign back into their Microsoft Account, Microsoft can instantly correlate the new identifier to the old one.
+
+## The Takeaway
+
+The case of Peter Stokes presents a profound dual-use dilemma. On one hand, this deep-rooted telemetry proved to be an invaluable forensic tool, strong enough to defeat a professional extortionist's anonymity stack. On the other hand, a tracking mechanism powerful enough to unmask a sophisticated cybercriminal is equally capable of deanonymizing journalists, dissidents, or everyday citizens who rely on VPNs for personal safety.
+
+As the Scattered Spider case proceeds through federal court, it serves as a stark reminder of a modern digital reality: *you can hide your network traffic, but you cannot easily hide your operating system*.
